@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Server, Cpu, Database } from "lucide-react";
+import { Code2, Server, Cpu, Database, Wrench } from "lucide-react";
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -9,13 +9,14 @@ export default function Skills() {
     { id: "all", label: "All Skills" },
     { id: "frontend", label: "Frontend" },
     { id: "backend", label: "Backend" },
-    { id: "languages", label: "Languages" },
+    { id: "languages", label: "Programming languages" },
+    { id: "databases", label: "Databases" },
+    { id: "tools", label: "Development tools" },
   ];
 
   const skills = [
     {
       name: "HTML",
-      level: 90,
       category: "frontend",
       icon: <Code2 className="text-neon-cyan" size={20} />,
       colorClass: "from-neon-cyan to-blue-500",
@@ -23,7 +24,6 @@ export default function Skills() {
     },
     {
       name: "CSS",
-      level: 85,
       category: "frontend",
       icon: <Code2 className="text-neon-purple" size={20} />,
       colorClass: "from-neon-purple to-indigo-500",
@@ -31,7 +31,6 @@ export default function Skills() {
     },
     {
       name: "JavaScript",
-      level: 80,
       category: "frontend",
       icon: <Code2 className="text-neon-pink" size={20} />,
       colorClass: "from-neon-pink to-pink-500",
@@ -39,15 +38,13 @@ export default function Skills() {
     },
     {
       name: "React",
-      level: 75,
       category: "frontend",
       icon: <Code2 className="text-neon-cyan" size={20} />,
       colorClass: "from-neon-cyan to-teal-500",
       glowColor: "rgba(6, 182, 212, 0.4)",
     },
     {
-      name: "Node.js",
-      level: 60,
+      name: "Node.js & Express",
       category: "backend",
       icon: <Server className="text-neon-purple" size={20} />,
       colorClass: "from-neon-purple to-purple-600",
@@ -55,7 +52,6 @@ export default function Skills() {
     },
     {
       name: "PHP",
-      level: 65,
       category: "backend",
       icon: <Database className="text-neon-pink" size={20} />,
       colorClass: "from-neon-pink to-indigo-600",
@@ -63,7 +59,6 @@ export default function Skills() {
     },
     {
       name: "Python",
-      level: 70,
       category: "languages",
       icon: <Cpu className="text-neon-emerald" size={20} />,
       colorClass: "from-neon-emerald to-green-500",
@@ -71,11 +66,45 @@ export default function Skills() {
     },
     {
       name: "C++",
-      level: 75,
       category: "languages",
       icon: <Cpu className="text-neon-cyan" size={20} />,
       colorClass: "from-neon-cyan to-blue-600",
       glowColor: "rgba(6, 182, 212, 0.4)",
+    },
+    {
+      name: "Java",
+      category: "languages",
+      icon: <Cpu className="text-neon-purple" size={20} />,
+      colorClass: "from-neon-purple to-indigo-500",
+      glowColor: "rgba(139, 92, 246, 0.4)",
+    },
+    {
+      name: "MySQL",
+      category: "databases",
+      icon: <Database className="text-neon-cyan" size={20} />,
+      colorClass: "from-neon-cyan to-blue-500",
+      glowColor: "rgba(6, 182, 212, 0.4)",
+    },
+    {
+      name: "Git & GitHub",
+      category: "tools",
+      icon: <Wrench className="text-neon-purple" size={20} />,
+      colorClass: "from-neon-purple to-indigo-500",
+      glowColor: "rgba(139, 92, 246, 0.4)",
+    },
+    {
+      name: "VS Code",
+      category: "tools",
+      icon: <Wrench className="text-neon-cyan" size={20} />,
+      colorClass: "from-neon-cyan to-blue-500",
+      glowColor: "rgba(6, 182, 212, 0.4)",
+    },
+    {
+      name: "Vite",
+      category: "tools",
+      icon: <Wrench className="text-neon-pink" size={20} />,
+      colorClass: "from-neon-pink to-orange-500",
+      glowColor: "rgba(236, 72, 153, 0.4)",
     },
   ];
 
@@ -125,6 +154,7 @@ export default function Skills() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
+              aria-pressed={activeCategory === cat.id}
               className={`px-5 py-2 text-xs font-semibold rounded-full border transition-all duration-300 cursor-pointer ${
                 activeCategory === cat.id
                   ? "bg-gradient-to-r from-neon-purple to-neon-cyan border-transparent text-white shadow-lg shadow-slate-950/20"
@@ -160,31 +190,19 @@ export default function Skills() {
                   }}
                 />
 
-                <div className="relative z-10 flex items-center justify-between mb-4">
+                <div className="relative z-10 flex items-center gap-3">
                   <div className="flex items-center space-x-3">
                     <div className="p-2 bg-slate-50 rounded-xl border border-slate-200">
                       {skill.icon}
                     </div>
                     <span className="font-bold text-slate-900 tracking-wide">{skill.name}</span>
                   </div>
-                  <span className="text-xs font-mono font-bold text-slate-500 group-hover:text-slate-900 transition-colors duration-300">
-                    {skill.level}%
-                  </span>
                 </div>
 
-                <div className="relative z-10 space-y-2 mt-4">
-                  <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1, delay: 0.1, ease: "easeOut" }}
-                      className={`h-full bg-gradient-to-r ${skill.colorClass} rounded-full`}
-                    />
-                  </div>
-                  <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold font-mono">
+                <div className="relative z-10 mt-5">
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold font-mono">
                     {skill.category}
-                  </p>
+                  </span>
                 </div>
               </motion.div>
             ))}

@@ -13,7 +13,7 @@ export default function Contact() {
     message: "",
   });
 
-  const [formState, setFormState] = useState("idle"); // idle, sending, success, error
+  const [formState, setFormState] = useState("idle");
   const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
@@ -62,7 +62,6 @@ export default function Contact() {
     e.preventDefault();
     if (!validate()) return;
 
-    setFormState("sending");
     const subject = encodeURIComponent(
       formData.subject.trim() || `Portfolio message from ${formData.name.trim()}`
     );
@@ -71,16 +70,7 @@ export default function Contact() {
     );
 
     window.location.href = `mailto:demmenug@gmail.com?subject=${subject}&body=${body}`;
-
-    setTimeout(() => {
-      setFormState("success");
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
-    }, 400);
+    setFormState("draft");
   };
 
   const contactCards = [
@@ -154,7 +144,7 @@ export default function Contact() {
                 Let's construct something amazing together!
               </h3>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                Whether you want to discuss a new web project, inquire about an internship, or just say hello—my inbox is open! I will do my absolute best to reply within 24 hours.
+                Whether you want to discuss an internship, a software project, or simply connect, you can reach me through the links below.
               </p>
 
               <div className="grid grid-cols-1 gap-4 pt-4">
@@ -162,6 +152,8 @@ export default function Contact() {
                   <a
                     key={idx}
                     href={card.link}
+                    target={card.link.startsWith("https:") ? "_blank" : undefined}
+                    rel={card.link.startsWith("https:") ? "noopener noreferrer" : undefined}
                     className="glass-panel p-5 rounded-2xl flex items-center space-x-4 hover:scale-[1.02] transition-transform duration-300"
                   >
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
@@ -209,7 +201,7 @@ export default function Contact() {
             className="lg:col-span-7 glass-panel p-8 rounded-3xl relative"
           >
             <AnimatePresence mode="wait">
-              {formState === "success" ? (
+              {formState === "draft" ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -219,15 +211,19 @@ export default function Contact() {
                   <div className="w-16 h-16 rounded-full bg-neon-emerald/10 border border-neon-emerald/20 flex items-center justify-center text-neon-emerald shadow-lg shadow-neon-emerald/10">
                     <CheckCircle2 size={32} />
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900">Message Sent!</h3>
+                  <h3 className="text-2xl font-bold text-slate-900">Email draft prepared</h3>
                   <p className="text-slate-600 text-sm max-w-sm">
-                    Your email draft has been opened successfully and is ready to send to Demelash.
+                    Your email app should open with your message. Review and send it there. If it did not open, email me at{" "}
+                    <a className="font-semibold text-neon-cyan underline" href="mailto:demmenug@gmail.com">
+                      demmenug@gmail.com
+                    </a>
+                    .
                   </p>
                   <button
                     onClick={() => setFormState("idle")}
                     className="px-6 py-2.5 text-xs font-semibold rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors duration-300 cursor-pointer shadow-sm"
                   >
-                    Send another message
+                    Edit message
                   </button>
                 </motion.div>
               ) : (
@@ -241,87 +237,101 @@ export default function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* Name */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
+                      <label htmlFor="contact-name" className="text-xs font-mono font-bold text-gray-500 uppercase tracking-wider">
                         Your Name
                       </label>
                       <input
                         type="text"
+                        id="contact-name"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
+                        required
                         maxLength={50}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "contact-name-error" : undefined}
                         className="glass-input w-full px-4 py-3 rounded-xl text-sm"
                         placeholder="John Doe"
                       />
                       {errors.name && (
-                        <p className="text-[10px] text-neon-pink font-mono">{errors.name}</p>
+                        <p id="contact-name-error" className="text-[10px] text-red-700 font-mono" role="alert">{errors.name}</p>
                       )}
                     </div>
 
                     {/* Email */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
+                      <label htmlFor="contact-email" className="text-xs font-mono font-bold text-gray-500 uppercase tracking-wider">
                         Email Address
                       </label>
                       <input
                         type="email"
+                        id="contact-email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
+                        required
                         className="glass-input w-full px-4 py-3 rounded-xl text-sm"
                         placeholder="johndoe@example.com"
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "contact-email-error" : undefined}
                       />
                       {errors.email && (
-                        <p className="text-[10px] text-neon-pink font-mono">{errors.email}</p>
+                        <p id="contact-email-error" className="text-[10px] text-red-700 font-mono" role="alert">{errors.email}</p>
                       )}
                     </div>
                   </div>
 
                   {/* Subject */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
+                    <label htmlFor="contact-subject" className="text-xs font-mono font-bold text-gray-500 uppercase tracking-wider">
                       Subject (Optional)
                     </label>
                     <input
                       type="text"
+                      id="contact-subject"
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
                       maxLength={80}
                       className="glass-input w-full px-4 py-3 rounded-xl text-sm"
                       placeholder="Collaboration opportunity"
+                      aria-invalid={Boolean(errors.subject)}
+                      aria-describedby={errors.subject ? "contact-subject-error" : undefined}
                     />
                     {errors.subject && (
-                      <p className="text-[10px] text-neon-pink font-mono">{errors.subject}</p>
+                      <p id="contact-subject-error" className="text-[10px] text-red-700 font-mono" role="alert">{errors.subject}</p>
                     )}
                   </div>
 
                   {/* Message */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider">
+                    <label htmlFor="contact-message" className="text-xs font-mono font-bold text-gray-500 uppercase tracking-wider">
                       Your Message
                     </label>
                     <textarea
                       name="message"
+                      id="contact-message"
                       rows={5}
                       value={formData.message}
                       onChange={handleChange}
                       maxLength={1000}
+                      required
                       className="glass-input w-full px-4 py-3 rounded-xl text-sm resize-none"
                       placeholder="Hi Demelash, I would like to chat about..."
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "contact-message-error" : undefined}
                     />
                     {errors.message && (
-                      <p className="text-[10px] text-neon-pink font-mono">{errors.message}</p>
+                      <p id="contact-message-error" className="text-[10px] text-red-700 font-mono" role="alert">{errors.message}</p>
                     )}
                   </div>
 
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    disabled={formState === "sending"}
                     className="w-full relative flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-neon-purple to-neon-cyan text-white text-sm font-semibold shadow-lg shadow-neon-purple/20 hover:shadow-neon-cyan/30 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-55 disabled:hover:scale-100 transition-all duration-300 cursor-pointer"
                   >
-                    <span>{formState === "sending" ? "Sending Details..." : "Send Message"}</span>
+                    <span>Prepare Email</span>
                     <Send size={16} />
                   </button>
                 </motion.form>

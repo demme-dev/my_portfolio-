@@ -1,22 +1,22 @@
 import { motion } from "framer-motion";
-import { BookOpen, Award, Flame, MonitorPlay } from "lucide-react";
+import { BookOpen, Flame, MonitorPlay } from "lucide-react";
 
 export default function About() {
   const cards = [
     {
       icon: <BookOpen className="text-neon-cyan" size={24} />,
       title: "Education",
-      desc: "3rd Year Computer Science student at Jimma University, building deep concepts in data structures, algorithms, databases, and software engineering.",
+      desc: "Fourth-year Computer Science student at Jimma University, continuing to build a strong foundation in computing and software development.",
     },
     {
       icon: <Flame className="text-neon-purple" size={24} />,
       title: "Daily Practice",
-      desc: "Committed to coding every single day. I build, break, refactor, and deploy small-to-large projects to solidify my frontend capabilities.",
+      desc: "I learn by exploring ideas, practicing through projects, and refining my understanding across different areas of software development.",
     },
     {
       icon: <MonitorPlay className="text-neon-pink" size={24} />,
-      title: "Tech Horizon",
-      desc: "Proficient in HTML, CSS, JavaScript, and React. Also highly comfortable working with backends using PHP, Node.js, and scripting with Python and C++.",
+      title: "Full-Stack Development",
+      desc: "I work across frontend interfaces and backend application logic, and continue to build practical experience through projects.",
     },
   ];
 
@@ -65,16 +65,16 @@ export default function About() {
             className="lg:col-span-6 space-y-6"
           >
             <h3 className="text-2xl font-bold text-slate-900">
-              Building practical skills with consistent work
+              Full-Stack Developer building through hands-on learning
             </h3>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-              I am a 3rd-year Computer Science student at Jimma University with growing experience in front-end development. My background in C++, Python, and core computer science subjects has helped me build strong problem-solving habits.
+              I am a fourth-year Computer Science student at Jimma University, Ethiopia, focused on full-stack web development.
             </p>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-              I enjoy creating interfaces that are clear, responsive, and useful. My current focus is improving with HTML, CSS, JavaScript, and React while also staying comfortable with backend concepts through Node.js and PHP.
+              I work on both user interfaces and server-side application logic. Building projects gives me a practical way to learn how these parts fit together.
             </p>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-              Outside the classroom, I keep learning through personal projects, open-source exploration, and regular coding practice that helps me turn theory into real applications.
+              I use personal projects to put what I learn into practice, explore new ideas, and steadily grow as a developer.
             </p>
 
             <div className="pt-4 flex flex-wrap gap-4">
@@ -88,13 +88,22 @@ export default function About() {
               </div>
               <div className="flex items-center space-x-2 bg-white border border-slate-200 rounded-xl px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-neon-emerald" />
-                <span>Full-Stack Curious</span>
+                <span>Full-Stack Development</span>
               </div>
             </div>
           </motion.div>
 
           {/* Value Cards */}
           <div className="lg:col-span-6 grid grid-cols-1 gap-6">
+            <div className="rounded-2xl border border-neon-cyan/20 bg-neon-cyan/5 p-5">
+              <p className="text-xs font-mono font-bold uppercase tracking-wider text-neon-cyan">
+                Education
+              </p>
+              <h4 className="mt-2 text-lg font-bold text-slate-900">Jimma University</h4>
+              <p className="mt-1 text-sm text-slate-600">
+                Computer Science · Fourth-year student
+              </p>
+            </div>
             {cards.map((card, index) => (
               <motion.div
                 key={index}

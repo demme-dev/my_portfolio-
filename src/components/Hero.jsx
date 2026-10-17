@@ -2,18 +2,19 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Github } from "lucide-react";
 
+const CV_FILE = null;
+const roles = [
+  "Full-Stack Developer",
+  "Computer Science Student",
+  "Web Application Developer",
+  "Problem Solver",
+];
+
 export default function Hero() {
-  const roles = [
-    "Computer Science Student",
-    "Frontend Developer",
-    "React Learner",
-    "Consistent Problem Solver"
-  ];
-  
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(150);
+  const typingSpeed = isDeleting ? 50 : 120;
 
   useEffect(() => {
     let timer;
@@ -36,17 +37,15 @@ export default function Hero() {
         if (currentText === "") {
           setIsDeleting(false);
           setRoleIndex((prev) => (prev + 1) % roles.length);
-          setTypingSpeed(100);
           return;
         }
       }
 
-      setTypingSpeed(isDeleting ? 50 : 120);
     };
 
     timer = setTimeout(handleType, typingSpeed);
     return () => clearTimeout(timer);
-  }, [currentText, isDeleting, roleIndex]);
+  }, [currentText, isDeleting, roleIndex, typingSpeed]);
 
   const handleReachOut = () => {
     const subject = encodeURIComponent("Portfolio Inquiry");
@@ -55,42 +54,6 @@ export default function Hero() {
     );
 
     window.location.href = `mailto:demmenug@gmail.com?subject=${subject}&body=${body}`;
-  };
-
-  const handleDownloadCV = () => {
-    // Generate a beautiful mock CV download by creating an on-the-fly summary of Demelash
-    const cvText = `DEMELASH NIGUSIE - RESUME
-Role: Computer Science 3rd Year Student & Beginner Frontend Developer
-University: Jimma University
-GitHub: https://github.com/demme-dev
-Email: demmenug@gmail.com
-
-SUMMARY:
-A highly motivated 3rd-year Computer Science student and aspiring Frontend Developer. Dedicated to learning modern web technologies every single day, building responsive web applications, and constantly improving coding skills.
-
-SKILLS:
-- HTML, CSS, JavaScript
-- React, Node.js
-- PHP, Python, C++,java
-
-EDUCATION:
-Jimma University - B.S. in Computer Science (Expected 2027)
-
-PROJECTS:
-1. Lost and Found - Item reporting and tracking project.
-2. Face Recognition - Computer vision practice project.
-3. Ethiopian Flag - Frontend layout and design practice project.
-4. Calculator - Arithmetic utility project with interactive UI.`;
-
-    const blob = new Blob([cvText], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "Demelash_Nigusie_Resume.txt";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -111,7 +74,7 @@ PROJECTS:
           className="px-4 py-1.5 rounded-full border border-sky-200 bg-sky-50 text-sky-700 text-xs font-semibold uppercase tracking-[0.2em] mb-6 flex items-center space-x-1.5"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-neon-cyan animate-ping" />
-          <span>Available for Projects & Internships</span>
+          <span>Open to Internships & Junior Opportunities</span>
         </motion.div>
 
         {/* Hello Greeting */}
@@ -134,18 +97,21 @@ PROJECTS:
           Demelash Nigusie
         </motion.h1>
 
-        {/* Typing Roles */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="h-12 text-lg sm:text-xl md:text-2xl font-mono font-medium text-slate-600 mb-8 flex justify-center items-center"
+          className="mb-3 flex min-h-12 items-center justify-center text-center"
         >
-          <span>I am a&nbsp;</span>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 border-r-2 border-cyan-500 pr-1">
-            {currentText}
-          </span>
+          <h2 className="text-xl font-bold tracking-tight text-slate-800 sm:text-2xl md:text-3xl">
+            Full-Stack Developer <span className="text-neon-cyan">|</span> Computer Science Student
+          </h2>
         </motion.div>
+
+        <p aria-live="polite" className="mb-5 min-h-6 text-xs font-medium text-slate-500 sm:text-sm">
+          Building practical applications across the stack ·{" "}
+          <span className="font-semibold text-neon-cyan">{currentText}</span>
+        </p>
 
         {/* Bio summary */}
         <motion.p
@@ -154,9 +120,9 @@ PROJECTS:
           transition={{ duration: 0.5, delay: 0.4 }}
           className="text-slate-600 text-sm sm:text-base md:text-lg max-w-3xl leading-relaxed mb-10"
         >
-          I am a 3rd-year Computer Science student at Jimma University focused on building
-          clean, responsive interfaces and strengthening my real-world development skills
-          through consistent project work.
+          I build user interfaces and server-side application logic as I continue to grow my
+          full-stack skills through hands-on projects. I am a fourth-year Computer Science
+          student at Jimma University, Ethiopia.
         </motion.p>
 
         <motion.div
@@ -167,11 +133,11 @@ PROJECTS:
         >
           <div className="rounded-2xl border border-slate-200 bg-white/80 px-5 py-4 text-left shadow-sm">
             <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400">Focus</p>
-            <p className="mt-2 text-sm font-semibold text-slate-900">Frontend Development</p>
+            <p className="mt-2 text-sm font-semibold text-slate-900">Full-Stack Web Development</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white/80 px-5 py-4 text-left shadow-sm">
             <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400">Location</p>
-            <p className="mt-2 text-sm font-semibold text-slate-900">Jimma University</p>
+            <p className="mt-2 text-sm font-semibold text-slate-900">Jimma, Ethiopia</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white/80 px-5 py-4 text-left shadow-sm">
             <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-slate-400">Availability</p>
@@ -194,13 +160,26 @@ PROJECTS:
             <ArrowRight size={16} className="group-hover:translate-x-1.5 transition-transform duration-300" />
           </button>
 
-          <button
-            onClick={handleDownloadCV}
-            className="flex items-center justify-center space-x-2 px-8 py-3.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 active:scale-95 transition-all duration-300 cursor-pointer w-full sm:w-auto shadow-sm w-full sm:w-auto"
-          >
-            <Download size={16} />
-            <span>Download CV</span>
-          </button>
+          {CV_FILE ? (
+            <a
+              href={CV_FILE}
+              download
+              className="flex items-center justify-center space-x-2 px-8 py-3.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 hover:text-slate-900 hover:border-slate-300 active:scale-95 transition-all duration-300 w-full sm:w-auto shadow-sm"
+            >
+              <Download size={16} />
+              <span>Download CV</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              title="Add a genuine PDF under public/ and set CV_FILE in Hero.jsx."
+              className="flex items-center justify-center space-x-2 px-8 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-sm font-semibold cursor-not-allowed w-full sm:w-auto shadow-sm"
+            >
+              <Download size={16} />
+              <span>CV not available yet</span>
+            </button>
+          )}
         </motion.div>
 
         {/* Floating Social Icons */}

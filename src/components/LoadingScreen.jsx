@@ -2,17 +2,18 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Terminal } from "lucide-react";
 
+const logs = [
+  "Preparing portfolio experience...",
+  "Loading selected projects and highlights...",
+  "Reviewing skills, contact details, and GitHub profile...",
+  "Building a smooth and responsive interface...",
+  "Finalizing internship-ready presentation...",
+  "Launching Demelash Nigusie's portfolio...",
+  "Portfolio ready.",
+];
+
 export default function LoadingScreen({ onComplete }) {
   const [logIndex, setLogIndex] = useState(0);
-  const [logs, setLogs] = useState([
-    "Preparing portfolio experience...",
-    "Loading selected projects and highlights...",
-    "Reviewing skills, contact details, and GitHub profile...",
-    "Building a smooth and responsive interface...",
-    "Finalizing internship-ready presentation...",
-    "Launching Demelash Nigusie's portfolio...",
-    "Portfolio ready."
-  ]);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {

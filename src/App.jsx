@@ -24,7 +24,7 @@ export default function App() {
       </AnimatePresence>
 
       {!isLoading && (
-        <div className="relative min-h-screen bg-bg-darker text-slate-900 overflow-x-hidden selection:bg-neon-cyan/20 selection:text-slate-950">
+        <div className="relative min-h-screen overflow-x-hidden bg-bg-darker text-slate-900 selection:bg-neon-cyan/20 selection:text-slate-950">
           {/* Animated Background Canvas */}
           <BackgroundParticles />
 
@@ -36,7 +36,7 @@ export default function App() {
           <Navbar />
 
           {/* Main Layout Sections */}
-          <main className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 space-y-10 md:space-y-14">
+          <main className="relative z-10">
             <Hero />
             <About />
             <Skills />

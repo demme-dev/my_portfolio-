@@ -2,19 +2,19 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Code, Github } from "lucide-react";
 
+const navLinks = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "projects", label: "Projects" },
+  { id: "github", label: "GitHub" },
+  { id: "contact", label: "Contact" },
+];
+
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const navLinks = [
-    { id: "home", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "skills", label: "Skills" },
-    { id: "projects", label: "Projects" },
-    { id: "github", label: "GitHub" },
-    { id: "contact", label: "Contact" },
-  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,6 +40,7 @@ export default function Navbar() {
     };
 
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -63,17 +64,20 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Main navigation"
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         scrolled ? "glass-navbar py-3 shadow-lg shadow-slate-950/20" : "bg-transparent py-5"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
         {/* Brand/Logo */}
-        <motion.div
+        <motion.button
+          type="button"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           className="flex items-center space-x-2 cursor-pointer group"
           onClick={() => handleNavClick("home")}
+          aria-label="Demelash Nigusie — home"
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-purple to-neon-cyan flex items-center justify-center text-white shadow-lg shadow-slate-950/20 group-hover:scale-105 transition-transform duration-300">
             <Code size={20} className="stroke-[2.5]" />
@@ -81,15 +85,16 @@ export default function Navbar() {
           <span className="text-xl font-bold tracking-tight text-slate-900 group-hover:text-neon-cyan transition-colors duration-300">
             Demelash<span className="text-sky-300 font-medium text-sm ml-1 px-1.5 py-0.5 rounded-md bg-sky-400/10 border border-sky-300/10">dev</span>
           </span>
-        </motion.div>
+        </motion.button>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center space-x-8">
           <ul className="flex items-center space-x-8">
             {navLinks.map((link) => (
               <li key={link.id}>
-                <button
-                  onClick={() => handleNavClick(link.id)}
+                <a
+                  href={`#${link.id}`}
+                  aria-current={activeSection === link.id ? "location" : undefined}
                   className={`text-sm font-medium transition-colors relative py-1 duration-300 cursor-pointer ${
                     activeSection === link.id ? "text-slate-900" : "text-slate-500 hover:text-slate-900"
                   }`}
@@ -102,7 +107,7 @@ export default function Navbar() {
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
-                </button>
+                </a>
               </li>
             ))}
           </ul>
@@ -123,7 +128,11 @@ export default function Navbar() {
         {/* Hamburger Toggle */}
         <div className="md:hidden">
           <button
-            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             className="text-slate-500 hover:text-slate-900 p-2"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -138,19 +147,22 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
+            id="mobile-navigation"
             className="md:hidden glass-navbar absolute top-full left-0 w-full overflow-hidden shadow-2xl border-t border-slate-200"
           >
             <ul className="flex flex-col space-y-4 px-6 py-6 bg-white/95">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <button
-                    onClick={() => handleNavClick(link.id)}
+                  <a
+                    href={`#${link.id}`}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={activeSection === link.id ? "location" : undefined}
                     className={`text-lg font-medium py-2 w-full text-left transition-colors ${
                       activeSection === link.id ? "text-neon-cyan pl-2 border-l-2 border-neon-cyan" : "text-slate-500 hover:text-slate-900"
                     }`}
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
               <li className="pt-4 border-t border-slate-200">

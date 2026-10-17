@@ -9,6 +9,7 @@ export default function BackgroundParticles() {
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let animationFrameId;
     let particlesArray = [];
@@ -119,7 +120,6 @@ export default function BackgroundParticles() {
     }
 
     function connect() {
-      let opacityValue = 1;
       const maxDistance = 120;
       for (let a = 0; a < particlesArray.length; a++) {
         for (let b = a; b < particlesArray.length; b++) {
@@ -128,7 +128,7 @@ export default function BackgroundParticles() {
           let distance = Math.sqrt(dx * dx + dy * dy);
 
           if (distance < maxDistance) {
-            opacityValue = 1 - distance / maxDistance;
+            const opacityValue = 1 - distance / maxDistance;
             // Draw gradient lines or soft colors
             ctx.strokeStyle = `rgba(139, 92, 246, ${opacityValue * 0.08})`;
             ctx.lineWidth = 1;
@@ -166,6 +166,7 @@ export default function BackgroundParticles() {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0"
     />
   );

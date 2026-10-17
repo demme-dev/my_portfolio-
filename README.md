@@ -4,44 +4,50 @@ A personal portfolio website built to present my skills, completed projects, Git
 
 ## Overview
 
-This portfolio highlights:
+This portfolio introduces:
 
-- my background as a Computer Science student
-- my frontend development skills
-- my completed projects
-- my GitHub profile
-- ways to contact me for internships or project opportunities
+- my background as a fourth-year Computer Science student at Jimma University focused on full-stack web development
+- skills and selected software projects
+- my GitHub profile and working contact links
 
 ## Built With
 
-- React
+- React 19
 - Vite
-- Tailwind CSS
+- Tailwind CSS 4
 - Framer Motion
 - Lucide React
 
 ## Features
 
 - responsive portfolio layout
-- animated landing section
-- completed projects showcase
+- animated introduction and subtle section transitions
+- project links only where a repository is available
 - GitHub profile section
-- contact form with validation
-- direct email and Telegram contact options
-- downloadable CV summary
+- validated contact form that opens an email draft
+- direct email and Telegram contact links
+- accessible navigation and reduced-motion styling
 
-## Projects Included
+## CV PDF
 
-- Lost and Found
-- Face Recognition
-- Ethiopian Flag
-- Calculator
+No CV PDF is included. To enable the download button, add a genuine PDF named
+`Demelash_Nigusie_CV.pdf` to `public/`, then set `CV_FILE` in
+`src/components/Hero.jsx` to `"/Demelash_Nigusie_CV.pdf"`.
+
+## Projects
+
+Project descriptions and repository links are maintained in
+`src/components/Projects.jsx`. Add a live demo URL only after a project has
+actually been deployed.
 
 ## Contact
 
 - Email: `demmenug@gmail.com`
 - GitHub: `https://github.com/demme-dev`
 - Telegram: `https://t.me/Demme12`
+
+Project repository links or a deployed demo for the Lode Hexosa attendance
+system and calculator can be added when available.
 
 ## Getting Started
 
@@ -61,6 +67,12 @@ Build for production:
 
 ```bash
 npm run build
+```
+
+Run lint checks:
+
+```bash
+npm run lint
 ```
 
 Preview the production build:

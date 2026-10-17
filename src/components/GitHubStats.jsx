@@ -15,7 +15,7 @@ export default function GitHubStats() {
     },
     {
       title: "Project-Based Growth",
-      desc: "I use GitHub to share portfolio work, course practice, and real coding progress as an aspiring developer.",
+      desc: "I use GitHub to share portfolio work, course practice, and progress as a full-stack developer.",
       icon: <Sparkles className="text-neon-pink" size={18} />,
     },
   ];
@@ -107,7 +107,7 @@ export default function GitHubStats() {
 
                 <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
                   Visit my GitHub to review the projects I have published, the work I am practicing,
-                  and the code I am continuing to improve as a computer science student and aspiring developer.
+                  and the code I am continuing to improve as a full-stack developer and Computer Science student.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -116,12 +116,12 @@ export default function GitHubStats() {
                     <p className="mt-2 text-lg font-bold text-slate-900">demme-dev</p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white/80 px-4 py-4">
-                    <p className="text-xs font-mono uppercase tracking-wider text-gray-500">Focus</p>
-                    <p className="mt-2 text-lg font-bold text-slate-900">Public Projects</p>
+                    <p className="text-xs font-mono uppercase tracking-wider text-gray-500">Explore</p>
+                    <p className="mt-2 text-lg font-bold text-slate-900">Projects</p>
                   </div>
                   <div className="rounded-2xl border border-slate-200 bg-white/80 px-4 py-4">
-                    <p className="text-xs font-mono uppercase tracking-wider text-gray-500">Profile Type</p>
-                    <p className="mt-2 text-lg font-bold text-slate-900">Authentic</p>
+                    <p className="text-xs font-mono uppercase tracking-wider text-gray-500">Source</p>
+                    <p className="mt-2 text-lg font-bold text-slate-900">Public profile</p>
                   </div>
                 </div>
 
